@@ -131,6 +131,59 @@ const transpilarLinea = (linea) => {
     return linea;
 };
 
+const validarCodigoPhp = (codigo) => {
+
+    const lineas = codigo.split('\n');
+    let llaves = 0;
+
+    for (let i = 0; i < lineas.length; i++) {
+        const linea = lineas[i].trim();
+        if (linea === '') {
+            continue;
+        }
+        if (
+            linea.startsWith('<?php') ||
+            linea.startsWith('?>') ||
+            linea.startsWith('//') ||
+            linea.startsWith('#') ||
+            linea.startsWith('/*') ||
+            linea.startsWith('*')
+        ) {
+            continue;
+        }
+        if (linea === '}') {
+            llaves--;
+
+            if (llaves < 0) {
+                return 'Hay una llave de cierre sin abrir en la línea ' + (i + 1);
+            }
+            continue;
+        }
+        if (linea.endsWith('{')) {
+            llaves++;
+            continue;
+        }
+        if (
+            linea.startsWith('if') ||
+            linea.startsWith('elseif') ||
+            linea.startsWith('else') ||
+            linea.startsWith('while') ||
+            linea.startsWith('for') ||
+            linea.startsWith('function ')
+        ) {
+            return 'Falta una llave de apertura en la línea ' + (i + 1);
+        }
+        if (!linea.endsWith(';')) {
+            return 'Falta un punto y coma en la línea ' + (i + 1);
+        }
+    }
+    if (llaves > 0) {
+        return 'Falta cerrar una o más llaves.';
+    }
+
+    return '';
+};
+
 const transpilarPhpAPython = (codigoPhp) => {
     const lineas = codigoPhp.split('\n');
     let codigoPython = '';
@@ -169,16 +222,22 @@ const transpilarPhpAPython = (codigoPhp) => {
     return codigoPython;
 };
 
+
+
 btnTranspilar.addEventListener('click', () => {
     const codigoPhp = textareaPhp.value;
-
     if (codigoPhp.trim() === '') {
         mostrarAlerta('warning', 'Código vacío', 'Ingresa código PHP para realizar la conversión.');
         return;
     }
-
+    const error = validarCodigoPhp(codigoPhp);
+    if (error !== '') {
+        mostrarAlerta('error', 'Error en el código PHP', error);
+        return;
+    }
     textareaPython.value = transpilarPhpAPython(codigoPhp);
     mostrarAlerta('success', 'Transpilación exitosa', 'El código PHP se convirtió a Python.');
+
 });
 
 btnCopiar.addEventListener('click', () => {
