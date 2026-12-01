@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transpilador PHP a Python</title>
+    <link rel="stylesheet" href="public/css/main.css">
+</head>
+<body>
+
+    <main class="contenedor">
+        <h1 class="titulo">Transpilador de PHP a Python</h1>
+        <div class="contenedor-codigo">
+            <div class="columna">
+                <h3>Ingreso de codigo PHP:</h3>
+                <textarea id="codigo-php" placeholder="Escribe o pega aquí tu código PHP..."></textarea>
+            </div>
+
+            <div class="columna">
+                <h3>Salida de codigo python:</h3>
+                <textarea id="codigo-python" placeholder="Aquí se muestra el código transpilado..." readonly></textarea>
+            </div>
+        </div>
+
+        <div class="botones-superior">
+            <button id="btn-transpilar" class="btn-accion">Transpilar</button>
+            <button id="btn-limpiar" class="btn-accion">Limpiar</button>
+            <button id="btn-copiar" class="btn-accion">Copiar Python</button>
+        </div>
+
+    </main>
+
+    <script src="./bundle.js"></script>
+
+</body>
+</html>
